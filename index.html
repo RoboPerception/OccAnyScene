@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="OccAnyScene unifies indoor and outdoor 3D semantic occupancy prediction with one cross-scene model."
+    />
+    <meta property="og:title" content="OccAnyScene" />
+    <meta
+      property="og:description"
+      content="Towards Unified Indoor-Outdoor 3D Occupancy Prediction"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="assets/images/teaser.png" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>OccAnyScene — Unified Indoor-Outdoor 3D Occupancy Prediction</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav shell" aria-label="Primary navigation">
+        <a class="brand" href="#top" aria-label="OccAnyScene home">
+          <span class="brand-mark" aria-hidden="true"></span>
+          OccAnyScene
+        </a>
+        <div class="nav-links">
+          <a href="#overview">Overview</a>
+          <a href="#method">Method</a>
+          <a href="#results">Results</a>
+          <a href="#visualizations">Visualizations</a>
+          <a href="#citation">Citation</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero shell">
+        <p class="eyebrow">Cross-Scene 3D Semantic Occupancy Prediction</p>
+        <h1>OccAnyScene</h1>
+        <p class="subtitle">Towards Unified Indoor-Outdoor 3D Occupancy Prediction</p>
+
+        <div class="authors" aria-label="Authors">
+          <div class="author-row">
+            <span>Junjie Liu<sup>1,*</sup></span>
+            <span>Wanshui Gan<sup>2,*</sup></span>
+            <span>Zitong Dai<sup>3</sup></span>
+            <span>Guiping Cao<sup>4</sup></span>
+            <span>Yan Li<sup>4</sup></span>
+          </div>
+          <div class="author-row">
+            <span>Ke Chen<sup>4</sup></span>
+            <span>Dongmei Jiang<sup>4</sup></span>
+            <span>Xiangyuan Lan<sup>4</sup></span>
+            <span>Jianguo Zhang<sup>1</sup></span>
+          </div>
+        </div>
+        <p class="affiliations">
+          <span><sup>1</sup>Southern University of Science and Technology</span>
+          <span><sup>2</sup>Shanghai Artificial Intelligence Laboratory</span>
+          <span><sup>3</sup>Harbin Institute of Technology, Shenzhen</span>
+          <span><sup>4</sup>Pengcheng Laboratory</span>
+        </p>
+        <p class="author-note"><sup>*</sup> Equal contribution.</p>
+
+        <div class="resource-links" aria-label="Paper resources">
+          <!-- Replace the arXiv placeholder URL after publication. -->
+          <a
+            class="resource-button arxiv-button"
+            href="https://arxiv.org/abs/2608.08696"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <img src="assets/icons/arxiv.svg" alt="" aria-hidden="true" />
+            <span>arXiv</span>
+          </a>
+          <a
+            class="resource-button code-button"
+            href="https://github.com/RoboPerception/OccAnyScene"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <img src="assets/icons/github.svg" alt="" aria-hidden="true" />
+            <span>Code</span>
+          </a>
+        </div>
+
+        <p class="tldr">
+          <strong>One shared model</strong> predicts semantic occupancy across room-scale
+          indoor scenes and street-scale outdoor environments with heterogeneous cameras,
+          voxel grids, and semantic taxonomies.
+        </p>
+      </section>
+
+      <section class="demo shell" aria-labelledby="demo-title">
+        <div class="section-heading compact-heading">
+          <p class="section-kicker">Demo</p>
+          <h2 id="demo-title">From indoor rooms to outdoor streets</h2>
+        </div>
+        <div class="video-frame">
+          <video
+            controls
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            poster="assets/images/teaser.png"
+          >
+            <source src="assets/videos/demo_indoor_outdoor_teaser.mp4" type="video/mp4" />
+            Your browser does not support HTML5 video.
+          </video>
+        </div>
+        <p class="media-caption">
+          A single OccAnyScene model handles heterogeneous indoor and outdoor occupancy
+          protocols without switching models.
+        </p>
+      </section>
+
+      <section id="overview" class="section shell">
+        <div class="section-heading">
+          <p class="section-kicker">Overview</p>
+          <h2>One representation for different scene scales</h2>
+          <p>
+            Existing occupancy models are usually specialized to one camera setup, spatial
+            range, voxel resolution, and taxonomy. OccAnyScene instead uses the pixel frustum
+            as a scene-adaptive geometric unit.
+          </p>
+        </div>
+
+        <div class="overview-grid">
+          <div class="abstract-card">
+            <h3>Abstract</h3>
+            <p>
+              3D semantic occupancy prediction is fundamental to scene understanding, yet
+              existing methods are typically specialized to fixed scene types and occupancy
+              protocols. Such specialization is poorly suited to autonomous systems operating
+              across environments with different spatial demands: open roads require long-range,
+              coarse-grained perception, whereas confined indoor spaces demand short-range,
+              fine-grained understanding. Maintaining and switching between separate models for
+              each setting complicates deployment and scales poorly as operating environments
+              diversify. We therefore introduce <strong>Cross-Scene 3D Semantic Occupancy
+              Prediction</strong>, a task that requires one model to handle heterogeneous indoor
+              and outdoor scenes with different camera configurations, spatial ranges, voxel
+              specifications, and semantic taxonomies. To address the challenge of
+              metric-consistent yet scene-adaptive image-to-3D lifting, <strong>OccAnyScene</strong>
+              builds a continuous Gaussian representation upon a pretrained depth foundation
+              model, combining <strong>Pixel-Aligned Frustum Feature Aggregation</strong> with
+              <strong>Frustum-Parameterized Gaussian Construction</strong>.
+            </p>
+          </div>
+          <figure class="figure-card teaser-card">
+            <img
+              src="assets/images/teaser.png"
+              alt="OccAnyScene unifies indoor room-scale and outdoor street-scale occupancy prediction."
+              loading="lazy"
+            />
+            <figcaption>
+              One shared model supports both fine-grained room-scale prediction and large-range
+              street-scale prediction.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="feature-grid" aria-label="Key properties">
+          <article class="feature-card indoor-card">
+            <span class="feature-index">01</span>
+            <h3>Cross-scene learning</h3>
+            <p>Jointly learns indoor and outdoor datasets under their native protocols.</p>
+          </article>
+          <article class="feature-card pffa-card">
+            <span class="feature-index">02</span>
+            <h3>Camera-aware aggregation</h3>
+            <p>Builds a context-rich frustum query for every feature pixel.</p>
+          </article>
+          <article class="feature-card outdoor-card">
+            <span class="feature-index">03</span>
+            <h3>Scene-adaptive Gaussians</h3>
+            <p>Adapts Gaussian positions and scales to camera geometry and scene depth.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="method" class="section section-tint">
+        <div class="shell">
+          <div class="section-heading">
+            <p class="section-kicker">Method</p>
+            <h2>A pixel-frustum-centered Gaussian framework</h2>
+            <p>
+              PFFA aggregates geometry and visual context into frustum queries.
+              FPGC decodes those queries into Gaussian primitives whose centers and scales are
+              expressed relative to the corresponding pixel frusta.
+            </p>
+          </div>
+          <figure class="figure-card wide-figure">
+            <img
+              src="assets/images/framework.svg"
+              alt="Architecture of OccAnyScene, including PFFA, FPGC, and Gaussian-to-voxel splatting."
+              loading="lazy"
+            />
+            <figcaption>
+              OccAnyScene aggregates pixel-aligned features into frustum queries, constructs
+              scene-adaptive Gaussian primitives, and maps them to each dataset's taxonomy.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="results" class="section shell">
+        <div class="section-heading">
+          <p class="section-kicker">Results</p>
+          <h2>Competitive accuracy with one shared model</h2>
+          <p>
+            With DAv3 as the image encoder, one shared cross-scene model closely matches
+            separately trained scene-specific models on both indoor and outdoor benchmarks,
+            with only 0.41 and 0.19 mIoU gaps, respectively.
+          </p>
+        </div>
+
+        <div class="benchmark-grid" aria-label="DAv3 scene-specific and cross-scene comparison">
+          <section class="benchmark-group" aria-labelledby="occ-scannet-heading">
+            <header class="benchmark-header">
+              <div>
+                <span class="scene-tag indoor-tag">Indoor benchmark</span>
+                <h3 id="occ-scannet-heading">Occ-ScanNet</h3>
+              </div>
+              <span class="benchmark-input">Monocular</span>
+            </header>
+            <div class="result-pair">
+              <article class="result-card">
+                <span class="result-setting">Scene-specific</span>
+                <span class="shared-model-label label-spacer" aria-hidden="true">One shared model</span>
+                <strong>59.92%</strong>
+                <span class="primary-metric">mIoU</span>
+                <span class="secondary-metric">IoU <b>68.34%</b></span>
+              </article>
+              <article class="result-card cross-scene-card">
+                <span class="result-setting">Cross-scene</span>
+                <span class="shared-model-label">One shared model</span>
+                <strong>59.51%</strong>
+                <span class="primary-metric">mIoU</span>
+                <span class="secondary-metric">IoU <b>67.96%</b></span>
+              </article>
+            </div>
+            <p class="comparison-gap"><b>Only -0.41 mIoU</b> with joint indoor-outdoor training</p>
+          </section>
+
+          <section class="benchmark-group" aria-labelledby="nuscenes-heading">
+            <header class="benchmark-header">
+              <div>
+                <span class="scene-tag outdoor-tag">Outdoor benchmark</span>
+                <h3 id="nuscenes-heading">SurroundOcc-nuScenes</h3>
+              </div>
+              <span class="benchmark-input">6 cameras</span>
+            </header>
+            <div class="result-pair">
+              <article class="result-card">
+                <span class="result-setting">Scene-specific</span>
+                <span class="shared-model-label label-spacer" aria-hidden="true">One shared model</span>
+                <strong>23.06%</strong>
+                <span class="primary-metric">mIoU</span>
+                <span class="secondary-metric">IoU <b>35.97%</b></span>
+              </article>
+              <article class="result-card cross-scene-card">
+                <span class="result-setting">Cross-scene</span>
+                <span class="shared-model-label">One shared model</span>
+                <strong>22.87%</strong>
+                <span class="primary-metric">mIoU</span>
+                <span class="secondary-metric">IoU <b>35.83%</b></span>
+              </article>
+            </div>
+            <p class="comparison-gap"><b>Only -0.19 mIoU</b> with joint indoor-outdoor training</p>
+          </section>
+        </div>
+
+        <figure class="figure-card wide-figure result-figure">
+          <img
+            src="assets/images/qualitative.png"
+            alt="Qualitative comparisons on Occ-ScanNet and SurroundOcc-nuScenes."
+            loading="lazy"
+          />
+          <figcaption>
+            Qualitative comparison across Occ-ScanNet and SurroundOcc-nuScenes. The shared
+            OccAnyScene model preserves both indoor structures and outdoor layouts.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section id="visualizations" class="section section-tint">
+        <div class="shell">
+          <div class="section-heading">
+            <p class="section-kicker">Occlusion reasoning</p>
+            <h2>Gaussians extend beyond visible surfaces</h2>
+            <p>
+              Surface-relative depth increments move selected Gaussians behind foreground
+              occluders, enabling the model to represent both visible and inferred scene content.
+            </p>
+          </div>
+
+          <div class="tabs" data-tabs>
+            <div class="tab-list" role="tablist" aria-label="Visualization dataset">
+              <button
+                id="outdoor-tab"
+                class="tab-button is-active"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                aria-controls="outdoor-panel"
+                data-tab="outdoor"
+              >
+                Outdoor · nuScenes
+              </button>
+              <button
+                id="indoor-tab"
+                class="tab-button"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="indoor-panel"
+                data-tab="indoor"
+              >
+                Indoor · Occ-ScanNet
+              </button>
+            </div>
+
+            <div
+              id="outdoor-panel"
+              class="tab-panel"
+              role="tabpanel"
+              aria-labelledby="outdoor-tab"
+              data-panel="outdoor"
+            >
+              <img
+                src="assets/images/outdoor_occlusion.png"
+                alt="Outdoor multi-camera depth increments and semantic occupancy prediction."
+                loading="lazy"
+              />
+              <p class="tab-caption">
+                <strong>Occlusion-aware Gaussian positioning on SurroundOcc-nuScenes.</strong>
+                The six columns correspond to the six camera views. The rows show
+                <strong>(a)</strong> input images, <strong>(b)</strong> predicted surface depth,
+                <strong>(c)</strong> the depth of the closest-to-camera Gaussian among the
+                <em>K</em> = 3 Gaussians decoded from each pixel frustum, and
+                <strong>(d)</strong> the corresponding surface-relative depth increment. Row
+                (c) is obtained by adding (d) to (b), while the right panel shows the final
+                semantic occupancy prediction. Red boxes highlight representative foreground
+                occlusions, where spatially alternating large increments move Gaussians behind
+                visible surfaces.
+              </p>
+            </div>
+            <div
+              id="indoor-panel"
+              class="tab-panel"
+              role="tabpanel"
+              aria-labelledby="indoor-tab"
+              data-panel="indoor"
+              hidden
+            >
+              <img
+                src="assets/images/indoor_occlusion.png"
+                alt="Indoor depth increments and semantic occupancy prediction."
+                loading="lazy"
+              />
+              <p class="tab-caption">
+                <strong>Occlusion-aware Gaussian positioning on Occ-ScanNet.</strong>
+                The rows show <strong>(a)</strong> the input image, <strong>(b)</strong> predicted
+                surface depth, <strong>(c)</strong> the depth of the Gaussians decoded from each
+                pixel frustum, <strong>(d)</strong> the surface-relative depth increment, and
+                <strong>(e)</strong> the final semantic occupancy prediction. The mosaic-like
+                increment patterns in foreground regions indicate that neighboring pixels
+                distribute their Gaussians between visible surfaces and occluded backgrounds.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="section shell efficiency-section">
+        <div class="section-heading">
+          <p class="section-kicker">Efficiency</p>
+          <h2>A practical accuracy–efficiency trade-off</h2>
+          <p>
+            OccAnyScene-DAv2 combines the smallest parameter count among the compared methods
+            with low inference latency and memory usage.
+          </p>
+        </div>
+        <figure class="figure-card efficiency-figure">
+          <img
+            src="assets/images/efficiency.png"
+            alt="Parameter count, inference time, and memory usage comparison."
+            loading="lazy"
+          />
+        </figure>
+      </section>
+
+      <section id="citation" class="section citation-section">
+        <div class="shell citation-shell">
+          <div class="section-heading citation-heading">
+            <p class="section-kicker">Citation</p>
+            <h2>Cite OccAnyScene</h2>
+            <p>If you find this work useful, please consider citing the paper.</p>
+          </div>
+          <div class="bibtex-card">
+            <button class="copy-button" type="button" data-copy-bibtex>
+              Copy BibTeX
+            </button>
+            <pre><code id="bibtex">@article{chen2026occanyscene,
+  title   = {OccAnyScene: Towards Unified Indoor-Outdoor 3D Occupancy Prediction},
+  author  = {Junjie, Liu and Wanshui, Gan and Zitong, Dai and Guiping Cao and Yan Li and Ke Chen and Dongmei Jiang and Xiangyuan Lan and Jianguo Zhang},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</code></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="shell footer-inner">
+        <p>OccAnyScene · Cross-Scene 3D Semantic Occupancy Prediction</p>
+        <p>Academic project page · 2026</p>
+      </div>
+    </footer>
+  </body>
+</html>
