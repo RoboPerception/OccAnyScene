@@ -1,0 +1,28 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local configuration
+.env
+.env.*
+!.env.example
+
+# Data, experiments, and model weights
+data/
+datasets/
+checkpoints/
+outputs/
+work_dirs/
+wandb/
+*.ckpt
+*.pth
+*.pt
+
+# Editors
+.idea/
+.vscode/
