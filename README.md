@@ -6,13 +6,13 @@
 
 **Cross-Scene 3D Semantic Occupancy Prediction with One Shared Model**
 
-Junjie Liu<sup>1,*</sup>, Wanshui Gan<sup>2,*</sup>, Zitong Dai<sup>3</sup>,
-Guiping Cao<sup>4</sup>, Yan Li<sup>4</sup>, Ke Chen<sup>4</sup>,
-Dongmei Jiang<sup>4</sup>, Xiangyuan Lan<sup>4</sup>, Jianguo Zhang<sup>1</sup>
+Junjie Liu<sup>1,4,†</sup>, Wanshui Gan<sup>2,†</sup>, Zitong Dai<sup>3</sup>, Guiping Cao<sup>1</sup><br>
+Yan Li<sup>1</sup>, Ke Chen<sup>1</sup>, Dongmei Jiang<sup>1</sup>,
+Jianguo Zhang<sup>4</sup>, Xiangyuan Lan<sup>1,✉</sup>
 
-<sup>1</sup>SuSTech &nbsp;&nbsp; <sup>2</sup>Shanghai AI Laboratory &nbsp;&nbsp;
-<sup>3</sup>HITSZ &nbsp;&nbsp; <sup>4</sup>Pengcheng Laboratory<br>
-<sup>*</sup>Equal contribution
+<sup>1</sup>Pengcheng Laboratory &nbsp;&nbsp; <sup>2</sup>Shanghai AI Laboratory &nbsp;&nbsp;
+<sup>3</sup>HITSZ &nbsp;&nbsp; <sup>4</sup> SuSTech<br>
+<sup>†</sup> Equal contribution &nbsp;&nbsp; <sup>✉</sup> Corresponding author
 
 [![arXiv](https://img.shields.io/badge/Paper-arXiv-b31b1b?style=for-the-badge)](https://arxiv.org/abs/2608.08696)
 [![Project Page](https://img.shields.io/badge/Project_Page-Website-2563eb?style=for-the-badge)](https://RoboPerception.github.io/OccAnyScene/)
